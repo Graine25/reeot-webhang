@@ -1,0 +1,75 @@
+[mod]
+id = "reeot_webhang"
+name = "Web Hang"
+version = "1.6.1"
+author = "reeot"
+# Until 1.6: "Hang from a web in the air, swing on it and shoot from it". Now the buttons are here, see the end.
+description = "{L3} in the air hangs him from a web and lets go. {LS} swings, {X} goes down, {Y} up, {B} shoots, {A} jumps off"
+# Until 1.5: api = "2.0". Interface 2.3 has the units and labels for the Mods page.
+api = "2.3"
+kind = "gameplay"
+
+[code]
+logic = "reeot_webhang.wasm"
+
+[[setting]]
+name = "swing_speed"
+default = 6.0
+min = 1.0
+max = 30.0
+step = 0.5
+unit = "m/s"
+help = "How fast {LS} swings the hero while he hangs. For comparison, a web swing of the game has 15 to 22. Low values are calm, high ones carry him far out"
+
+[[setting]]
+name = "fast_swing_speed"
+default = 11.0
+min = 1.0
+max = 40.0
+step = 0.5
+unit = "m/s"
+help = "How fast he swings while {RT} is held as well. Near this speed the hang can become a real web swing, when Hang Becomes Swing is on"
+
+[[setting]]
+name = "reel_speed"
+default = 9.0
+min = 1.0
+max = 30.0
+step = 0.5
+unit = "m/s"
+help = "How fast he goes down the web with {X} and up with {Y}"
+
+[[setting]]
+name = "hang_to_swing"
+default = true
+label = "Hang Becomes Swing"
+help = "Hold {RT} and swing with {LS}. Near the top speed the hang becomes a web swing of the game. Off keeps him in the hang, however fast he is"
+
+[[setting]]
+name = "swing_to_hang"
+default = true
+label = "Swing Becomes Hang"
+help = "A web swing that has become slow below its web turns into the hang, and he stays up when {RT} is let go. Off ends the swing as in the game"
+
+# Until 1.6 these parts explained the moves, each with a row of its own on the page of the mod. That page now has the
+# settings only, and the description names the buttons. The game no longer reads [[feature]].
+#
+# [[feature]]
+# title = "Begin and Let Go"
+# text = "Press {L3} in the air, or while he crawls on a ceiling. He shoots a web up and hangs from it upside down. Press it again to let go. The ceiling has to be level, with some room below it"
+#
+# [[feature]]
+# title = "Swing"
+# text = "Move {LS} to swing him. Hold {RT} to swing faster. With Hang Becomes Swing on, that can turn into a real web swing"
+#
+# [[feature]]
+# title = "Up and Down"
+# text = "Hold {X} to go down the web and {Y} to go up. At the top he takes hold of the ceiling, when it is one that he can crawl on"
+#
+# [[feature]]
+# title = "Shoot Webs"
+# text = "Press {B} to shoot webs with the free hand at the enemy that the camera looks at. He stays upside down"
+#
+# [[feature]]
+# title = "Jump Off"
+# text = "Press {A} to jump off the web"
