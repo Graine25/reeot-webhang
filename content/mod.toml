@@ -1,16 +1,65 @@
+#---------------------------------------------------------------------------------------
+# mod.toml
+#
+# Tells the game what this mod is and what the player can set. Every mod has this file, and
+# for many mods it is the only one. The game reads it at each start.
+#
+# HOW TO MAKE YOUR OWN
+#      Make a new folder in the folder `mods` of the game, and in it a mod.toml. This is
+#      already a whole mod:
+#
+#              [mod]
+#              id = "fast_feet"
+#              name = "Fast Feet"
+#              version = "1.0"
+#              api = "2.4"
+#
+#              [tweaks]
+#              "hero.amazing.run_speed" = 12.0
+#
+#      When something is wrong, the page Options > Mods and the log say what and where.
+#
+# Web Hang, a mod for reeot.
+#---------------------------------------------------------------------------------------
+
 [mod]
+# Small letters, digits and _. Never change it later: the settings of the player hang on it
 id = "reeot_webhang"
+# What the player sees
 name = "Web Hang"
+# Raise it with each release. The game offers an update when the one online is higher
 version = "1.6.1"
 author = "reeot"
-# Until 1.6: "Hang from a web in the air, swing on it and shoot from it". Now the buttons are here, see the end.
+# A button in curly brackets shows as a picture, of the controller or the keys in use
 description = "{L3} in the air hangs him from a web and lets go. {LS} swings, {X} goes down, {Y} up, {B} shoots, {A} jumps off"
-# Until 1.5: api = "2.0". Interface 2.3 has the units and labels for the Mods page.
+# The interface of the game that the mod needs. 2.3 has the units and labels below
 api = "2.3"
+# Its first icon on the Mods page: suit, textures, animation, gameplay, balance, level,
+# effects, language, sound or other
 kind = "gameplay"
 
+#---------------------------------------------------------------------------------------
+# The code. The build makes this file from src/ and puts it into the pack. A mod without
+# code leaves this part out.
+#---------------------------------------------------------------------------------------
 [code]
 logic = "reeot_webhang.wasm"
+
+#---------------------------------------------------------------------------------------
+# The settings. Each [[setting]] is a row on the page of the mod.
+#
+#      name      - For the code, and for the config file: mod.reeot_webhang.swing_speed
+#      default   - Also says what it is: 6.0 is a number, true a switch, "text" a text
+#      min, max  - Of a number. With both, the player gets a slider
+#      step      - How far one press moves it
+#      unit      - Stands behind the number
+#      label     - Name of the row. Without it, swing_speed shows as "Swing Speed"
+#      help      - Stands beside the row. Say what the player sees change
+#
+# src/settings.h shows how the code reads them.
+#---------------------------------------------------------------------------------------
+
+# How fast he moves
 
 [[setting]]
 name = "swing_speed"
@@ -39,6 +88,8 @@ step = 0.5
 unit = "m/s"
 help = "How fast he goes down the web with {X} and up with {Y}"
 
+# Whether hang and web swing go over into each other
+
 [[setting]]
 name = "hang_to_swing"
 default = true
@@ -50,26 +101,3 @@ name = "swing_to_hang"
 default = true
 label = "Swing Becomes Hang"
 help = "A web swing that has become slow below its web turns into the hang, and he stays up when {RT} is let go. Off ends the swing as in the game"
-
-# Until 1.6 these parts explained the moves, each with a row of its own on the page of the mod. That page now has the
-# settings only, and the description names the buttons. The game no longer reads [[feature]].
-#
-# [[feature]]
-# title = "Begin and Let Go"
-# text = "Press {L3} in the air, or while he crawls on a ceiling. He shoots a web up and hangs from it upside down. Press it again to let go. The ceiling has to be level, with some room below it"
-#
-# [[feature]]
-# title = "Swing"
-# text = "Move {LS} to swing him. Hold {RT} to swing faster. With Hang Becomes Swing on, that can turn into a real web swing"
-#
-# [[feature]]
-# title = "Up and Down"
-# text = "Hold {X} to go down the web and {Y} to go up. At the top he takes hold of the ceiling, when it is one that he can crawl on"
-#
-# [[feature]]
-# title = "Shoot Webs"
-# text = "Press {B} to shoot webs with the free hand at the enemy that the camera looks at. He stays upside down"
-#
-# [[feature]]
-# title = "Jump Off"
-# text = "Press {A} to jump off the web"

@@ -1,10 +1,35 @@
-# Makes the animations of the mod again from the files of the game: takes the clips out, dices them, and
-# writes them to animations\ as .glb with an .anim.json beside each. Only needed to begin anew. To change
-# one, open its .glb in Blender and build the mod.
+#---------------------------------------------------------------------------------------
+# make_animations.ps1
 #
-#   tools\make_animations.ps1 -Data <folder of the game>\Data -Tool <build folder>\modding\pkzanim.exe
+# Makes the files in the folder animations again from the animations of the game. Only
+# needed to begin anew, and it writes over what is there. To change one, open its .glb in
+# Blender and build the mod.
 #
-# -Body shows Spider-Man in the files, else they have simple bones.
+# HOW TO USE IT
+#      tools\make_animations.ps1 -Data <folder of the game>\Data -Tool <pkzanim.exe>
+#
+#      -Data  Folder with the packages of the game (.pkz)
+#      -Tool  A build of the mod makes it: build\modding\pkzanim.exe
+#      -Out   Another folder than animations
+#      -Body  Shows Spider-Man in the files, else they have simple bones
+#
+# HOW IT WORKS
+#      pkzanim is the animation tool of PKZLib. For each clip it runs twice:
+#      1) export  Takes the clip out of a package of the game, as a .glb
+#      2) edit    Turns or cuts it, and gives it a name of its own
+#
+#      The build of the mod then puts them into a package again, with pkzanim import.
+#
+# HOW TO ADD A CLIP
+#      Add an entry to $clips below. pkzanim list shows the numbers in a package:
+#
+#              @{ Name = 'MyMod_Wave'          # The new name, also of the file
+#                 Package = 'BaseHero'         # Where the game has it, without .pkz
+#                 Clip = '0x23FAAEA4'          # Its number
+#                 Steps = '--cut', '0', '1' }  # What to do with it: its first second
+#
+# Web Hang, a mod for reeot.
+#---------------------------------------------------------------------------------------
 
 param(
   [Parameter(Mandatory)] [string] $Data,
