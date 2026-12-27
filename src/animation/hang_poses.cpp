@@ -3,7 +3,7 @@
 //
 // Loads the animations of the mod and finds the right one for a hero.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #include "hang_poses.h"

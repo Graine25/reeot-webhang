@@ -21,7 +21,7 @@
 //      A Hero is only an address, so making one costs nothing. Make it anew in each hook
 //      and never keep one: at the end of a level the address belongs to something else.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #pragma once
@@ -93,6 +93,8 @@ class Hero {
   // Buttons
   bool IsPressed(reeot::engine::Action action) const;  // Went down in this step
   bool IsHeld(reeot::engine::Action action) const;
+  bool IsPressed(const reeot::Control& control) const;  // The same for one of the mod
+  bool IsHeld(const reeot::Control& control) const;
   /**
    * Returns where the left stick points in the picture, in the plane across a direction.
    *

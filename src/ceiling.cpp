@@ -3,7 +3,7 @@
 //
 // Looks at the ceiling, with rays through the level.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #include "ceiling.h"

@@ -4,7 +4,7 @@
 // Connects the settings with their names in content/mod.toml. When a name is not there,
 // the mod stops while it loads, and the log says which one it was.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #include "settings.h"

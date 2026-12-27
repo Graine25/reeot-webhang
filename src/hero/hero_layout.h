@@ -19,7 +19,7 @@
 //
 //      With a plain float or uint32_t the number would come out as nonsense.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #pragma once

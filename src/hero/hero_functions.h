@@ -18,7 +18,7 @@
 //
 //      They can be called from kReeotEventReady on, but not in REEOT_START.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #pragma once

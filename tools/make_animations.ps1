@@ -28,7 +28,7 @@
 #                 Clip = '0x23FAAEA4'          # Its number
 #                 Steps = '--cut', '0', '1' }  # What to do with it: its first second
 #
-# Web Hang, a mod for reeot.
+# Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 #---------------------------------------------------------------------------------------
 
 param(

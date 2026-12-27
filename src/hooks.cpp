@@ -33,7 +33,7 @@
 //
 //      A hook runs as often as its function, so first find out whether the call is yours.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #include "hang.h"

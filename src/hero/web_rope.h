@@ -11,7 +11,7 @@
 //      4) kCreateWeb()         - Returns the handle of the new web
 //      5) kReleaseWeb()        - Lets it go. It falls and fades away
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #pragma once

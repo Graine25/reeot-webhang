@@ -18,7 +18,7 @@
 //      Change one number, build, and swing with the stick alone, then with the trigger.
 //      Most of these depend on each other.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #pragma once

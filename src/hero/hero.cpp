@@ -4,7 +4,7 @@
 // One hero of the game. Each function here reads or changes a few places in his memory,
 // or calls a function of the game with the right arguments.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #include "hero.h"
@@ -122,6 +122,14 @@ bool Hero::IsPressed(engine::Action action) const {
 
 bool Hero::IsHeld(engine::Action action) const {
   return engine::GetInput(action, U32(kInputMask)) > kLeastPress;
+}
+
+bool Hero::IsPressed(const reeot::Control& control) const {
+  return engine::IsPressed(control, U32(kInputMask));
+}
+
+bool Hero::IsHeld(const reeot::Control& control) const {
+  return engine::IsHeld(control, U32(kInputMask));
 }
 
 Vector Hero::GetStick(const Vector& up) const {

@@ -7,7 +7,7 @@
 // This file is where the mod starts. It also explains how the mod is put together, and
 // how you make one of your own.
 //
-// CONTROLS
+// CONTROLS, as they are at first
 //      Left stick click  - Hangs him from a web. Again: lets go
 //      Left stick        - Swings him
 //      Right trigger     - Held: swings him faster, up to a real web swing
@@ -15,6 +15,10 @@
 //      Y                 - Held: up the web, and onto a ceiling that he can crawl on
 //      B                 - Shoots webs at the enemy that the camera looks at
 //      A                 - Jumps off
+//
+//      The player changes all of them on the page Options > Controls > Configure Buttons,
+//      for the controller and for the keyboard. Web Hang, Hang: Down and Hang: Up are the
+//      mod's own. content/mod.toml describes them, and controls.h explains how that works.
 //
 // HOW IT WORKS
 //      A hero of the game is a state machine: jump, fall, web swing and so on, each with
@@ -34,6 +38,7 @@
 //      ceiling.cpp      - Rays that look for a ceiling
 //      tuning.h         - All numbers that make up the feel of the move
 //      settings.h       - What the player can set
+//      controls.h       - Which keys and buttons the mod has
 //      hero/            - One hero of the game: his data and the functions that work on it
 //      animation/       - The animations that the mod brings along
 //
@@ -42,6 +47,7 @@
 //      REEOT_START, REEOT_ON  - Once at the start, and at each event. Below
 //      reeot_keep_hooks()     - The hooks stay when the mod is switched off. Below
 //      reeot::Setting         - Reads a [[setting]] of mod.toml. settings.h
+//      reeot::Control         - Asks for a [[control]] of mod.toml. controls.h
 //      reeot::Function        - Calls a function of the game. hero/hero_functions.h
 //      reeot::At, BigU32      - Reads and writes its memory. hero/hero_layout.h
 //      reeot::Animation       - Loads a clip and gives it to the game. animation/
@@ -74,7 +80,7 @@
 //      5) Build. The build compiles the code to WebAssembly and puts everything into one
 //         .pkz, which is the package format of the game. PKZLib writes it, see CMakeLists.txt.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #include "animation/hang_poses.h"

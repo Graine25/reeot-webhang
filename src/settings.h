@@ -26,7 +26,7 @@
 //      GetFloat()  - A number
 //      GetText()   - A text or a choice. It needs room: char buffer[32]; GetText(buffer)
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #pragma once

@@ -8,11 +8,12 @@
 // the same at 30 and at 144 frames a second, because every change is multiplied by the
 // seconds that have passed.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #include "pendulum.h"
 
+#include "controls.h"
 #include "settings.h"
 #include "tuning.h"
 
@@ -40,8 +41,8 @@ float GetSwingSpeed(const Hang& hang, float top_speed, float share, float short_
 //       3) Stops where something is in his way, at the ground, and at the top
 //--------------------------------------------------------------------------------------
 void Reel(const hero::Hero& hero, Hang& hang, float distance, float seconds) {
-  const bool is_down = hero.IsHeld(Action::kLightAttack);
-  const bool is_up = hero.IsHeld(Action::kHeavyAttack);
+  const bool is_down = hero.IsHeld(controls::down);
+  const bool is_up = hero.IsHeld(controls::up);
 
   // A button that he still holds from an attack in the air must not move him
   hang.can_reel |= !is_down && !is_up;

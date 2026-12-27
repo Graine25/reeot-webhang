@@ -13,7 +13,7 @@
 //      4) What Enter changes for longer, Exit has to put back. A scene or a hit can end the
 //         state at any time.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #pragma once

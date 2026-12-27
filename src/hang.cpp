@@ -3,12 +3,13 @@
 //
 // The state of the hang: begin, each frame, end.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #include "hang.h"
 
 #include "ceiling.h"
+#include "controls.h"
 #include "pendulum.h"
 #include "transitions.h"
 #include "tuning.h"
@@ -97,7 +98,7 @@ void UpdateHang(const hero::Hero& hero, float seconds) {
   hero.ForgetAttacks();
 
   // Let go. The game turns the state into a fall and calls ExitHang() on the way
-  if (!IsOn() || hero.IsOnAutopilot() || hero.IsPressed(Action::kStick)) {
+  if (!IsOn() || hero.IsOnAutopilot() || hero.IsPressed(controls::hang)) {
     hero.SetState(hero::kFall);
     return;
   }
@@ -128,7 +129,7 @@ void UpdateHang(const hero::Hero& hero, float seconds) {
 
   // Up and down the web
   Reel(hero, hang, GetLength(to_anchor), seconds);
-  if (hang.reel < 0.0f || hero.IsHeld(Action::kHeavyAttack)) {
+  if (hang.reel < 0.0f || hero.IsHeld(controls::up)) {
     const bool is_at_top = GetLength(to_anchor) < kLeastLength + kReach;
     if (hang.can_reel && is_at_top && TryCrawl(hero, place)) {
       return;

@@ -17,7 +17,7 @@
 //
 //      Letting go and jumping off are one line each, in UpdateHang().
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #pragma once

@@ -15,7 +15,7 @@
 //      `way` goes from the start to the end of the ray, so its length counts:
 //      {0, 80, 0} looks 80 metres straight up.
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #pragma once

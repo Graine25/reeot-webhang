@@ -24,7 +24,7 @@
 //              ...
 //              uint32_t handle = wave.GetHandle();                       // in a hook
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #pragma once

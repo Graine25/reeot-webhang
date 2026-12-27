@@ -8,12 +8,13 @@
 //      2) hero.PrepareHang()         - the physics have to know before the state begins
 //      3) hero.SetState(hero::kHang) - the game then calls EnterHang(), through a hook
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #include "transitions.h"
 
 #include "ceiling.h"
+#include "controls.h"
 #include "pendulum.h"
 #include "settings.h"
 #include "tuning.h"
@@ -50,7 +51,7 @@ bool IsCrawl(uint16_t state) {
 bool TryHang(const hero::Hero& hero) {
   const hero::States states = hero.GetStates();
   if (!IsOn() || !CanHangFrom(states.current) || states.IsChanging() ||
-      !hero.IsPressed(Action::kStick) || !hero.IsFree() || !hero.CanSwing()) {
+      !hero.IsPressed(controls::hang) || !hero.IsFree() || !hero.CanSwing()) {
     return false;
   }
 
@@ -80,7 +81,7 @@ bool TryHang(const hero::Hero& hero) {
 void TryDrop(const hero::Hero& hero) {
   const hero::States states = hero.GetStates();
   if (!IsOn() || !IsCrawl(states.current) || states.IsChanging() ||
-      !hero.IsPressed(Action::kStick) || !hero.IsFree() || !hero.CanSwing()) {
+      !hero.IsPressed(controls::hang) || !hero.IsFree() || !hero.CanSwing()) {
     return;
   }
   const Vector normal = hero.GetCrawlNormal();

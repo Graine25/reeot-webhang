@@ -9,7 +9,7 @@
 //      Turn()           - Turns him the way he swings
 //      GetSwingSpeed()  - From which speed on a hang is a web swing
 //
-// Web Hang, a mod for reeot.
+// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
 //--------------------------------------------------------------------------------------
 
 #pragma once
