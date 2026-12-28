@@ -9,13 +9,13 @@
 #      already a whole mod:
 #
 #              [mod]
-#              id = "fast_feet"
-#              name = "Fast Feet"
+#              id = "tough_hero"
+#              name = "Tough Hero"
 #              version = "1.0"
 #              api = "2.5"
 #
 #              [tweaks]
-#              "hero.amazing.run_speed" = 12.0
+#              "hero.amazing.health" = 15000
 #
 #      When something is wrong, the page Options > Mods and the log say what and where.
 #
