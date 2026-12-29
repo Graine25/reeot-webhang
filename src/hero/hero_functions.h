@@ -1,26 +1,3 @@
-//--------------------------------------------------------------------------------------
-// hero_functions.h
-//
-// Functions of the game that work on a hero. Only hero.cpp uses this file.
-//
-// HOW TO CALL A FUNCTION OF THE GAME
-//      Say once what it takes and what it returns, then call it like any other:
-//
-//              constexpr reeot::Function<bool(uint32_t)> kIsAbilityUnlocked{
-//                  reeot::function::eot_IsAbilityUnlocked};
-//
-//              if (kIsAbilityUnlocked(31)) { ... }
-//
-//      Nothing can check the types, so they have to be right:
-//      - Numbers and addresses are uint32_t, fractions are float or double.
-//      - What the game reads or writes behind a pointer is made of the Big types. A local
-//        variable will do: BigVector place = ...; and then &place.
-//
-//      They can be called from kReeotEventReady on, but not in REEOT_START.
-//
-// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
-//--------------------------------------------------------------------------------------
-
 #pragma once
 
 #include <reeot/reeot.hpp>
@@ -31,20 +8,13 @@ using reeot::BigF32;
 using reeot::BigVector;
 using reeot::Function;
 
-//--------------------------------------------------------------------------------------
-// States
-//--------------------------------------------------------------------------------------
 constexpr Function<void(uint32_t hero, uint32_t state)> kSetNextState{
     reeot::function::eot_BaseHeroSM_SetNextState};
 constexpr Function<bool(uint32_t ability)> kIsAbilityUnlocked{
     reeot::function::eot_IsAbilityUnlocked};
 
-//--------------------------------------------------------------------------------------
-// Movement
-//--------------------------------------------------------------------------------------
 constexpr Function<void(double gravity)> kSetOwnGravity{reeot::function::eot_SetOwnGravity};
-constexpr Function<void(uint32_t hero)> kUpdateHeight{
-    reeot::function::eot_BaseHeroSM_UpdateHeight};
+constexpr Function<void(uint32_t hero)> kUpdateHeight{reeot::function::eot_BaseHeroSM_UpdateHeight};
 constexpr Function<void(BigVector* way, uint32_t hero, const BigVector* plane, BigF32* amount)>
     kGetStickDirection{reeot::function::eot_BaseHeroSM_GetStickDirection};
 constexpr Function<void(uint32_t turn, const BigVector* front, const BigVector* up)> kSetTurn{
@@ -52,9 +22,6 @@ constexpr Function<void(uint32_t turn, const BigVector* front, const BigVector* 
 constexpr Function<void(uint32_t turn, double seconds, uint32_t object)> kUpdateTurn{
     reeot::function::eot_OrientationHelper_Update};
 
-//--------------------------------------------------------------------------------------
-// Crawl and web swing
-//--------------------------------------------------------------------------------------
 constexpr Function<uint32_t(uint32_t surface, const BigVector* normal)> kGetCrawlType{
     reeot::function::eot_BaseHeroSM_GetCrawlType};
 constexpr Function<void(uint32_t hero, const BigVector* place, const BigVector* normal,
@@ -65,9 +32,6 @@ constexpr Function<void(uint32_t hero)> kStartCrawlToJump{
 constexpr Function<void(uint32_t hero)> kInitSwingPhysics{
     reeot::function::eot_BaseHeroSM_InitSwingPhysics};
 
-//--------------------------------------------------------------------------------------
-// Animations, shots and the camera
-//--------------------------------------------------------------------------------------
 constexpr Function<void(uint32_t animations, uint32_t set, uint32_t animation, uint32_t flags,
                         uint32_t, double blend_time, double, double, double, uint32_t)>
     kPlayAnimation{reeot::function::eot_AnimTreeHelper_Play};
@@ -76,5 +40,21 @@ constexpr Function<void(uint32_t shooter, uint32_t)> kStopShot{
     reeot::function::eot_HeroWebShot_Stop};
 constexpr Function<void(uint32_t camera, reeot::Array<BigVector, 3>* directions, uint32_t)>
     kGetCameraDirections{reeot::function::eot_Camera_GetDirections};
+
+struct CameraEntry {
+  reeot::BigU32 priority;  // The highest one shows him
+  reeot::BigU32 layer;
+  reeot::BigU32 camera;
+  reeot::BigU32 in_type;
+  BigF32 in_time;
+  reeot::BigU32 out_type;
+  BigF32 out_time;
+  reeot::BigU32 in_blend;
+  reeot::BigU32 out_blend;
+};
+static_assert(sizeof(CameraEntry) == 36);
+
+constexpr Function<void(uint32_t manager, const CameraEntry* entry)> kAddCamera{0x880BDFF0};
+constexpr Function<void(uint32_t manager, const CameraEntry* entry)> kRemoveCamera{0x880BE150};
 
 }  // namespace hero::call

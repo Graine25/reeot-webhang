@@ -1,40 +1,18 @@
-//--------------------------------------------------------------------------------------
-// web_rope.h
-//
-// The web that one can see. In the game it is an object of its own with two ends. Only
-// hero.cpp uses this file, in Hero::ShootWeb().
-//
-// HOW TO MAKE ONE
-//      1) kInitWeb()           - Fills a WebData with what the game usually has
-//      2) kInitWebEndOnBone()  - One end follows a bone of an object, here the hand
-//      3) kInitWebEndAtPoint() - The other end stays at a place, here the ceiling
-//      4) kCreateWeb()         - Returns the handle of the new web
-//      5) kReleaseWeb()        - Lets it go. It falls and fades away
-//
-// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
-//--------------------------------------------------------------------------------------
-
 #pragma once
 
 #include <reeot/reeot.hpp>
 
 namespace hero {
 
-//--------------------------------------------------------------------------------------
-// Name: struct WebEnd, struct WebData
-// Desc: What the game makes a web from. The mod fills in the few parts that have a name,
-//       the game does the rest. The sizes have to be those of the game, as it writes into
-//       these, so the compiler checks them.
-//--------------------------------------------------------------------------------------
 struct WebEnd {
   uint8_t data[68];
 };
 
 struct WebData {
-  WebEnd hand;              // Where it begins
-  WebEnd point;             // Where it holds on
+  WebEnd hand;   // Where it begins
+  WebEnd point;  // Where it holds on
   uint8_t first[148];
-  uint8_t marks;            // See kWebKeepsSpeed
+  uint8_t marks;  // See kWebKeepsSpeed
   uint8_t second[11];
   reeot::BigF32 fade_time;  // Seconds, after it was released
   uint8_t third[20];

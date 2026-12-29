@@ -1,12 +1,3 @@
-//--------------------------------------------------------------------------------------
-// hero.cpp
-//
-// One hero of the game. Each function here reads or changes a few places in his memory,
-// or calls a function of the game with the right arguments.
-//
-// Web Hang, a mod for EdgeOfTimeRecomp's 2.0 update.
-//--------------------------------------------------------------------------------------
-
 #include "hero.h"
 
 #include "../animation/hang_poses.h"
@@ -27,21 +18,15 @@ using reeot::BigVector;
 
 namespace {
 
-constexpr float kLeastStick = 0.1f;   // Less than this is a stick at rest
-constexpr float kLeastPress = 0.1f;   // The same for triggers and buttons
+constexpr float kLeastStick = 0.1f;  // Less than this is a stick at rest
+constexpr float kLeastPress = 0.1f;  // The same for triggers and buttons
 
-//--------------------------------------------------------------------------------------
-// Name: struct Originals
-// Desc: What is in the table of a hero without the mod, to put it back. The game fills
-//       the table again with every new hero.
-//--------------------------------------------------------------------------------------
 struct Originals {
   Array<uint32_t, hang_poses::kPoseCount> poses = {};
   uint32_t shot = 0;
 };
 Array<Originals, 2> originals;  // One for each player
 
-/** Puts a new animation in a place, or back what was there. */
 void Exchange(BigU32& place, uint32_t& original, uint32_t replacement, bool is_on) {
   if (replacement == kReeotNoAnimation) {
     return;
@@ -64,10 +49,6 @@ Hero Hero::GetShooting(uint32_t shooter) {
   return Hero(At<BigU32>(shooter + kShooterHero));
 }
 
-//--------------------------------------------------------------------------------------
-// Who he is and what he does
-//--------------------------------------------------------------------------------------
-
 States Hero::GetStates() const {
   const uint32_t slot = U32(kSlots);
   if (slot == 0) {
@@ -88,10 +69,6 @@ bool Hero::IsMainLayer() const {
   return U8(kLayer) == 0;
 }
 
-//--------------------------------------------------------------------------------------
-// What is possible now
-//--------------------------------------------------------------------------------------
-
 bool Hero::IsFree() const {
   return U32(kIsStunned) == 0 && U32(kIsFrozen) == 0 && U32(kExternalControl) == 0 &&
          U32(kWalkMode) == kWalkNormal && (U8(kDeathFlags) & kIsDying) == 0 &&
@@ -111,10 +88,6 @@ bool Hero::CanSwing() const {
 bool Hero::CanCrawl() const {
   return call::kIsAbilityUnlocked(kAbilityCrawl);
 }
-
-//--------------------------------------------------------------------------------------
-// Buttons
-//--------------------------------------------------------------------------------------
 
 bool Hero::IsPressed(engine::Action action) const {
   return engine::IsPressed(action, U32(kInputMask));
@@ -143,10 +116,6 @@ Vector Hero::GetStick(const Vector& up) const {
   const float moved = amount;
   return moved >= kLeastStick ? Vector(way) * reeot::Min(moved, 1.0f) : Vector();
 }
-
-//--------------------------------------------------------------------------------------
-// Place and movement
-//--------------------------------------------------------------------------------------
 
 float Hero::GetHeight() const {
   call::kUpdateHeight(address_);
@@ -182,17 +151,6 @@ void Hero::AllowDoubleJump() const {
   U8(kJumpFlags) |= kCanDoubleJump;
 }
 
-//--------------------------------------------------------------------------------------
-// The web of the hang
-//--------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------
-// Name: ShootWeb()
-// Desc: Shoots a web from his right hand to a place:
-//       1) Describes the web: from the bone of the hand to the place
-//       2) Lets the old one go, if there is one
-//       3) Makes the new one, and says that the right hand holds it
-//--------------------------------------------------------------------------------------
 void Hero::ShootWeb(const Vector& to) const {
   WebData web = {};
   const BigVector end = to;
@@ -211,10 +169,6 @@ void Hero::ReleaseWeb() const {
   kReleaseWeb(U32(kWeb));
   U32(kWeb) = engine::kNoObject;
 }
-
-//--------------------------------------------------------------------------------------
-// Animations
-//--------------------------------------------------------------------------------------
 
 void Hero::PlayHangPose() const {
   const uint32_t pose = At<BigU32>(U32(kAnimationTable) + kHangAnimation);
@@ -240,12 +194,7 @@ void Hero::SetHangShot(bool is_on) const {
   Exchange(place, usual, hang_poses::GetShot(is_on ? uint32_t(place) : usual), is_on);
 }
 
-//--------------------------------------------------------------------------------------
-// Shots and attacks
-//--------------------------------------------------------------------------------------
-
 void Hero::ShootAtEnemies() const {
-  // The strongest one that the player has bought
   uint32_t shot = kPlainShot;
   if (call::kIsAbilityUnlocked(kAbilityStrongestShot)) {
     shot += 2;
@@ -262,8 +211,7 @@ void Hero::StopShooting() const {
 
 void Hero::AimWithCamera() const {
   Array<BigVector, 3> directions = {};
-  const uint32_t camera = At<BigU32>(kCameras + kCameraSize * GetPlayer());
-  call::kGetCameraDirections(camera, &directions, 0);
+  call::kGetCameraDirections(GetCameraManager(), &directions, 0);
   const Vector front = reeot::GetDirection(directions[2], {});
   if (reeot::Dot(front, front) > 0.0f) {
     Vec(kAim) = front;
@@ -284,9 +232,27 @@ void Hero::ForgetAttacks() const {
   __builtin_memset(&U8(kAttackPresses), 0, kAttackPressesSize);
 }
 
-//--------------------------------------------------------------------------------------
-// The crawl of the game
-//--------------------------------------------------------------------------------------
+uint32_t Hero::GetCameraManager() const {
+  uint32_t player = U32(kPlayer);
+  player = player == 2 ? uint32_t(At<BigU32>(kPlayedHero)) : player;
+  return At<BigU32>(kCameras + kCameraSize * player);
+}
+
+void Hero::SetCloseUp(bool is_on) const {
+  const uint32_t entries = U32(kCameraEntries);
+  if (entries == 0) {
+    return;
+  }
+  auto entry = At<call::CameraEntry>(entries + kStandingStill * sizeof(call::CameraEntry));
+  entry.in_type = 0;  // it glides in, his own entry would cut
+  entry.out_time = 0.8f;
+  (is_on ? call::kAddCamera : call::kRemoveCamera)(GetCameraManager(), &entry);
+}
+
+bool Hero::IsLookingAround() const {
+  return engine::GetInput(engine::Action::kLookX, kCameraMask) != 0.0f ||
+         engine::GetInput(engine::Action::kLookY, kCameraMask) != 0.0f;
+}
 
 void Hero::StartCrawl(const engine::Hit& hit) const {
   const BigVector position = hit.place;
@@ -305,10 +271,6 @@ void Hero::DropFromCeiling() const {
   call::kStartCrawlToJump(address_);
 }
 
-//--------------------------------------------------------------------------------------
-// The web swing of the game
-//--------------------------------------------------------------------------------------
-
 bool Hero::IsSwingSlow() const {
   return (U8(kSwingMarks) & kIsSwingSlow) != 0;
 }
@@ -324,12 +286,6 @@ void Hero::TakeSwingWeb() const {
   U8(kSwingFlags) &= uint8_t(~kHasSwingPhysics);
 }
 
-//--------------------------------------------------------------------------------------
-// Name: StartSwing()
-// Desc: Usually the game looks for a place for the web, and shoots it there in its state
-//       45. Here the web is already there, so this fills in all that the game would have
-//       found, and the state 46 can begin at once.
-//--------------------------------------------------------------------------------------
 void Hero::StartSwing(const Vector& anchor, float length) const {
   ReleaseSwingWeb();
   U32(kSwingWeb) = uint32_t(U32(kWeb));

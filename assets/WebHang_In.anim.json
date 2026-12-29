@@ -178,7 +178,7 @@
     ]
   },
   "center": "Bone_Hips",
-  "bounds": [-0.0010922884, -0.004563542, 0.027937291, 2.4133036],
+  "bounds": [-0.012019582, -0.004792127, 0.026373642, 1.3090909],
   "restPose": [
     ["Char_SpidermanAmazing", null, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
     ["Bone_Camera_FirstPerson", "Char_SpidermanAmazing", -3.814697e-08, 1.6740001, 0, 0, 0, 0, 1, 1, 1, 1],
