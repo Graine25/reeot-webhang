@@ -5,8 +5,6 @@ set(REEOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../reeot-ssse" CACHE PATH "The source
 set(REEOT_GAME_DATA "" CACHE PATH "The folder Data of your game, only for the target extract")
 
 add_subdirectory("${REEOT_DIR}/modding" modding)
-set(PKZLIB_BUILD_TOOLS OFF)
-add_subdirectory("${REEOT_DIR}/thirdparty/PKZLib" pkzlib EXCLUDE_FROM_ALL)
 
 # The mod.toml of the finished mod has no comments
 set(manifest "${CMAKE_BINARY_DIR}/mod.toml")
@@ -28,7 +26,7 @@ add_custom_target(
 
 # The code of the mod and assets/ -> reeot_webhang.pkz
 add_executable(webhang src/main.cpp)
-target_link_libraries(webhang PRIVATE pkzlib reeot_mod_chunks)
+target_link_libraries(webhang PRIVATE pkzlib)
 
 reeot_add_mod(
   reeot_webhang

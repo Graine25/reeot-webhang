@@ -9,7 +9,7 @@ using reeot::Array;
 using reeot::At;
 using reeot::BigU32;
 
-constexpr const char* kPackage = "animations/webhang.pkz";
+constexpr const char* kPackage = "reeot_webhang.pkz";
 
 constexpr const char* kPoseNames[] = {
     "WebHang_In",

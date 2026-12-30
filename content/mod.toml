@@ -1,10 +1,10 @@
 [mod]
 id = "reeot_webhang"
 name = "Web Hang"
-version = "1.8.0"
+version = "1.8.1"
 author = "EdgeOfTimeRecomp"
 description = "{hang} in the air hangs him from a web and lets go. {LS} swings, {down} goes down, {up} up, {B} shoots, {A} jumps off"
-api = "2.5"
+api = "2.9"
 kind = "gameplay"
 
 [code]
